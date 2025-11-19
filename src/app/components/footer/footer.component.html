@@ -1,0 +1,76 @@
+<!-- Footer Component -->
+<footer class="footer bg-dark text-light pt-5 pb-3">
+  <div class="container">
+    <div class="row">
+      <!-- About Section -->
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h5 class="text-uppercase mb-3">
+          <i class="bi bi-shop me-2"></i>SmartDine
+        </h5>
+        <p class="text-muted">
+          Experience the finest dining with our carefully curated menu. 
+          We serve delicious food made with fresh ingredients and love.
+        </p>
+        <div class="social-links mt-3">
+          <!-- Using *ngFor directive to iterate through social links -->
+          <a 
+            *ngFor="let social of socialLinks" 
+            [href]="social.url" 
+            target="_blank"
+            class="social-icon me-3"
+            [attr.aria-label]="social.name">
+            <i [class]="'bi ' + social.icon + ' fs-4'"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links Section -->
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h5 class="text-uppercase mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <!-- Using *ngFor directive to iterate through quick links -->
+          <li *ngFor="let link of quickLinks" class="mb-2">
+            <a [routerLink]="link.route" class="footer-link">
+              <i class="bi bi-chevron-right me-2"></i>{{ link.title }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="col-lg-4 col-md-12 mb-4">
+        <h5 class="text-uppercase mb-3">Contact Us</h5>
+        <ul class="list-unstyled contact-info">
+          <li class="mb-2">
+            <i class="bi bi-geo-alt-fill me-2 text-primary"></i>
+            <span class="text-muted">123 Restaurant Street, Food City, FC 12345</span>
+          </li>
+          <li class="mb-2">
+            <i class="bi bi-telephone-fill me-2 text-primary"></i>
+            <a href="tel:+1234567890" class="footer-link">+1 (234) 567-890</a>
+          </li>
+          <li class="mb-2">
+            <i class="bi bi-envelope-fill me-2 text-primary"></i>
+            <a href="mailto:info@smartdine.com" class="footer-link">info&#64;smartdine.com</a>
+          </li>
+          <li class="mb-2">
+            <i class="bi bi-clock-fill me-2 text-primary"></i>
+            <span class="text-muted">Mon - Sun: 10:00 AM - 11:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright Section -->
+    <hr class="bg-secondary">
+    <div class="row">
+      <div class="col-md-12 text-center">
+        <p class="mb-0 text-muted">
+          &copy; {{ currentYear }} SmartDine. All Rights Reserved. 
+          <span class="text-primary">|</span> 
+          Built with Angular 17+ for CAP917 Project
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

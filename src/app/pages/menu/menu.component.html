@@ -1,0 +1,86 @@
+<!-- Menu Page Component -->
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="text-center text-white">Our Menu</h1>
+    <p class="text-center text-white lead">Explore our delicious selection of dishes</p>
+  </div>
+</section>
+
+<!-- Menu Content -->
+<section class="section-padding">
+  <div class="container">
+    <!-- Search and Filter Bar -->
+    <div class="row mb-4">
+      <div class="col-lg-6 mb-3 mb-lg-0">
+        <!-- Search Input with two-way binding using ngModel -->
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+          <input 
+            type="text" 
+            class="form-control" 
+            placeholder="Search dishes..."
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="onSearchChange()">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="d-flex justify-content-lg-end">
+          <span class="me-3 align-self-center">
+            <strong>{{ filteredDishes.length }}</strong> dishes found
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Filter Buttons -->
+    <div class="category-filter mb-4">
+      <!-- Using *ngFor directive to iterate through categories -->
+      <button 
+        *ngFor="let category of categories"
+        class="btn category-btn"
+        [class.active]="isCategoryActive(category)"
+        (click)="onCategoryChange(category)">
+        {{ category }}
+        <span class="badge bg-secondary ms-2">{{ getCategoryCount(category) }}</span>
+      </button>
+    </div>
+
+    <!-- Dishes Grid -->
+    <!-- Using *ngIf directive for conditional rendering based on loading state -->
+    <div *ngIf="!isLoading; else loading">
+      <!-- Using *ngIf with else template for empty state -->
+      <div *ngIf="filteredDishes.length > 0; else noDishes">
+        <div class="row g-4">
+          <!-- Using *ngFor directive to iterate through filtered dishes -->
+          <div *ngFor="let dish of filteredDishes" class="col-lg-4 col-md-6">
+            <app-dish-card [dish]="dish"></app-dish-card>
+          </div>
+        </div>
+      </div>
+
+      <!-- No dishes found template -->
+      <ng-template #noDishes>
+        <div class="text-center py-5">
+          <i class="bi bi-search fs-1 text-muted"></i>
+          <h3 class="mt-3">No dishes found</h3>
+          <p class="text-muted">Try adjusting your search or filter criteria</p>
+          <button class="btn btn-primary" (click)="selectedCategory = 'All'; searchTerm = ''; filterDishes()">
+            Clear Filters
+          </button>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Loading template -->
+    <ng-template #loading>
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted">Loading delicious dishes...</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

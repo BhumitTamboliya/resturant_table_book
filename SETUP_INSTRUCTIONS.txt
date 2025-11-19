@@ -1,0 +1,268 @@
+================================================================================
+                    SMARTDINE - SETUP INSTRUCTIONS
+                    Angular 17+ Restaurant Web Application
+================================================================================
+
+📋 PREREQUISITES
+================================================================================
+Before starting, ensure you have installed:
+
+1. Node.js (v18 or higher)
+   Download: https://nodejs.org/
+   Verify: node --version
+
+2. npm (v9 or higher) - comes with Node.js
+   Verify: npm --version
+
+3. Angular CLI (v17 or higher)
+   Install: npm install -g @angular/cli
+   Verify: ng version
+
+================================================================================
+🚀 QUICK START (3 STEPS)
+================================================================================
+
+STEP 1: Navigate to Project Directory
+--------------------------------------
+cd SmartDine
+
+STEP 2: Install Dependencies
+-----------------------------
+npm install
+
+(This will install all required packages. It may take 2-3 minutes)
+
+STEP 3: Start Development Server
+---------------------------------
+npm start
+
+OR
+
+ng serve
+
+The application will be available at: http://localhost:4200/
+
+================================================================================
+🔑 LOGIN CREDENTIALS
+================================================================================
+
+Admin Account (Full Access):
+----------------------------
+Username: admin
+Password: admin123
+
+User Account (Basic Access):
+----------------------------
+Username: user
+Password: user123
+
+================================================================================
+📱 TESTING THE APPLICATION
+================================================================================
+
+1. HOME PAGE (http://localhost:4200/)
+   - View featured dishes
+   - Explore restaurant information
+   - Navigate using the header menu
+
+2. MENU PAGE (http://localhost:4200/menu)
+   - Browse all dishes
+   - Use search functionality
+   - Filter by category
+
+3. ABOUT PAGE (http://localhost:4200/about)
+   - Read restaurant story
+   - View team members
+   - Check contact information
+
+4. FEEDBACK PAGE (http://localhost:4200/feedback)
+   - Fill out the feedback form
+   - Test form validation
+   - Submit feedback
+
+5. ADMIN LOGIN (http://localhost:4200/admin/login)
+   - Use admin credentials
+   - Access admin dashboard
+
+6. ADMIN DASHBOARD (http://localhost:4200/admin/dashboard)
+   - View statistics
+   - Add new dishes
+   - Edit existing dishes
+   - Delete dishes
+   - View customer feedbacks
+
+================================================================================
+🛠️ COMMON COMMANDS
+================================================================================
+
+Start Development Server:
+-------------------------
+npm start
+OR
+ng serve
+
+Start on Different Port:
+------------------------
+ng serve --port 4300
+
+Build for Production:
+---------------------
+npm run build:prod
+OR
+ng build --configuration production
+
+Check Angular Version:
+----------------------
+ng version
+
+Clear npm Cache:
+----------------
+npm cache clean --force
+
+Reinstall Dependencies:
+-----------------------
+rm -rf node_modules
+npm install
+
+================================================================================
+📁 PROJECT STRUCTURE
+================================================================================
+
+SmartDine/
+├── src/
+│   ├── app/
+│   │   ├── components/      # Reusable components
+│   │   ├── pages/           # Page components
+│   │   ├── services/        # Business logic services
+│   │   ├── guards/          # Route guards
+│   │   ├── models/          # TypeScript interfaces
+│   │   └── app.routes.ts    # Route configuration
+│   ├── assets/
+│   │   └── data/
+│   │       └── menu.json    # Mock menu data
+│   └── styles.css           # Global styles
+├── package.json             # Dependencies
+├── angular.json             # Angular configuration
+└── README.md                # Full documentation
+
+================================================================================
+🐛 TROUBLESHOOTING
+================================================================================
+
+Problem: Port 4200 already in use
+Solution: ng serve --port 4300
+
+Problem: Dependencies not installing
+Solution: 
+  npm cache clean --force
+  npm install
+
+Problem: Page not loading
+Solution:
+  1. Check browser console (F12)
+  2. Ensure all dependencies installed
+  3. Restart dev server (Ctrl+C, then npm start)
+
+Problem: Changes not reflecting
+Solution:
+  1. Clear browser cache (Ctrl+Shift+Delete)
+  2. Hard refresh (Ctrl+F5)
+  3. Restart dev server
+
+================================================================================
+📚 DOCUMENTATION FILES
+================================================================================
+
+README.md              - Complete project documentation
+QUICKSTART.md          - Quick start guide
+DEPLOYMENT.md          - Deployment instructions
+PROJECT_STRUCTURE.md   - Architecture documentation
+FEATURES.md            - Feature list and descriptions
+SETUP_INSTRUCTIONS.txt - This file
+
+================================================================================
+✨ KEY FEATURES
+================================================================================
+
+✅ Responsive design (mobile, tablet, desktop)
+✅ Search and filter functionality
+✅ Form validation
+✅ Authentication & authorization
+✅ CRUD operations for menu items
+✅ Modern UI with Bootstrap 5
+✅ TypeScript for type safety
+✅ Angular 17+ standalone components
+✅ JWT-based authentication (mock)
+✅ Route guards for security
+
+================================================================================
+🎯 CAP917 SYLLABUS COVERAGE
+================================================================================
+
+✅ TypeScript & Angular CLI
+✅ MVC Design Pattern
+✅ Component Architecture
+✅ Routing & Navigation (routerLink, routerOutlet)
+✅ Directives (*ngFor, *ngIf, ngClass, ngStyle)
+✅ Two-Way Binding (ngModel)
+✅ Services & Dependency Injection
+✅ HTTPClient for API calls
+✅ Template-Driven Forms with Validation
+✅ Bootstrap Integration
+✅ Authentication & Role-Based Access
+✅ Error Handling
+
+================================================================================
+🌐 DEPLOYMENT OPTIONS
+================================================================================
+
+1. Firebase Hosting
+   - See DEPLOYMENT.md for detailed instructions
+   - Command: firebase deploy
+
+2. GitHub Pages
+   - See DEPLOYMENT.md for detailed instructions
+   - Command: ngh --dir=dist/smart-dine/browser
+
+3. Netlify
+   - Drag and drop dist folder
+   - Or connect Git repository
+
+4. Vercel
+   - Command: vercel
+   - Automatic deployment
+
+================================================================================
+💡 TIPS
+================================================================================
+
+- Use Ctrl+C to stop the development server
+- Changes auto-reload in the browser
+- Check browser console for errors (F12)
+- Use Chrome DevTools for debugging
+- Read comments in code for explanations
+- Explore each component to understand structure
+
+================================================================================
+📞 SUPPORT
+================================================================================
+
+For issues or questions:
+1. Check browser console for error messages
+2. Verify all prerequisites are installed
+3. Ensure dependencies are installed (npm install)
+4. Check that dev server is running
+5. Review documentation files
+
+================================================================================
+🎉 SUCCESS!
+================================================================================
+
+If you can access http://localhost:4200/ and see the SmartDine home page,
+you're all set! Start exploring the application.
+
+Happy Coding! 🚀
+
+================================================================================
+                        END OF SETUP INSTRUCTIONS
+================================================================================

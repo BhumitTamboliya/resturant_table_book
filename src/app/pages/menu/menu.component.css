@@ -1,0 +1,112 @@
+/* Menu Component Styles */
+
+/* Page Header */
+.page-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 80px 0 60px;
+  margin-bottom: 0;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+/* Search Box */
+.search-box {
+  position: relative;
+}
+
+.search-box i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  font-size: 1.2rem;
+}
+
+.search-box input {
+  padding-left: 45px;
+  height: 50px;
+  border-radius: 25px;
+  border: 2px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  border-color: #ff6b35;
+  box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+}
+
+/* Category Filter */
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+}
+
+.category-btn {
+  padding: 10px 20px;
+  border: 2px solid #dee2e6;
+  background-color: white;
+  color: #495057;
+  border-radius: 25px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+  border-color: #ff6b35;
+  color: #ff6b35;
+  transform: translateY(-2px);
+}
+
+.category-btn.active {
+  background-color: #ff6b35;
+  border-color: #ff6b35;
+  color: white;
+}
+
+.category-btn .badge {
+  font-size: 0.75rem;
+}
+
+.category-btn.active .badge {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .category-filter {
+    justify-content: center;
+  }
+
+  .category-btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+
+  .search-box input {
+    height: 45px;
+  }
+}
+
+/* Empty State */
+.text-center i {
+  font-size: 4rem;
+}
+
+/* Loading Animation */
+.spinner-border {
+  border-width: 0.3em;
+}

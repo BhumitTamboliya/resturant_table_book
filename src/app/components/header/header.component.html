@@ -1,0 +1,95 @@
+<!-- Navigation Header with Bootstrap -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+  <div class="container">
+    <!-- Brand Logo -->
+    <a class="navbar-brand d-flex align-items-center" routerLink="/">
+      <i class="bi bi-shop me-2 fs-4"></i>
+      <span class="fw-bold">SmartDine</span>
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button 
+      class="navbar-toggler" 
+      type="button" 
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="!isMenuCollapsed">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigation Links -->
+    <div class="collapse navbar-collapse" [class.show]="!isMenuCollapsed">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <!-- Home Link -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <i class="bi bi-house-door me-1"></i>Home
+          </a>
+        </li>
+
+        <!-- Menu Link -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/menu" routerLinkActive="active">
+            <i class="bi bi-card-list me-1"></i>Menu
+          </a>
+        </li>
+
+        <!-- About Link -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">
+            <i class="bi bi-info-circle me-1"></i>About
+          </a>
+        </li>
+
+        <!-- Feedback Link -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/feedback" routerLinkActive="active">
+            <i class="bi bi-chat-left-text me-1"></i>Feedback
+          </a>
+        </li>
+
+        <!-- Book Table Link -->
+        <li class="nav-item">
+          <a class="nav-link btn btn-primary text-white ms-2" routerLink="/book-table" routerLinkActive="active">
+            <i class="bi bi-calendar-plus me-1"></i>Book a Table
+          </a>
+        </li>
+
+        <!-- Admin Dashboard Link - Only visible to authenticated admin users -->
+        <!-- Using *ngIf directive for conditional rendering -->
+        <li class="nav-item" *ngIf="isAdmin()">
+          <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">
+            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+          </a>
+        </li>
+
+        <!-- Authentication Links -->
+        <!-- Show Login button if not authenticated -->
+        <li class="nav-item" *ngIf="!isAuthenticated()">
+          <a class="nav-link btn btn-outline-light ms-lg-2" routerLink="/admin/login">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+          </a>
+        </li>
+
+        <!-- Show User info and Logout if authenticated -->
+        <li class="nav-item dropdown" *ngIf="isAuthenticated()">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle me-1"></i>{{ currentUser?.username }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <span class="dropdown-item-text">
+                <small class="text-muted">{{ currentUser?.email }}</small>
+              </span>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item" href="#" (click)="logout(); $event.preventDefault()">
+                <i class="bi bi-box-arrow-right me-2"></i>Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

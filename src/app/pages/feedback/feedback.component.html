@@ -1,0 +1,202 @@
+<!-- Feedback Page Component -->
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="text-center text-white">Share Your Feedback</h1>
+    <p class="text-center text-white lead">We value your opinion and strive to improve</p>
+  </div>
+</section>
+
+<!-- Feedback Form Section -->
+<section class="section-padding">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <!-- Success Message - Using *ngIf directive for conditional rendering -->
+        <div *ngIf="isSubmitted" class="alert alert-success alert-dismissible fade show" role="alert">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          <strong>Thank you!</strong> Your feedback has been submitted successfully.
+        </div>
+
+        <!-- Error Message - Using *ngIf directive -->
+        <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          {{ errorMessage }}
+        </div>
+
+        <!-- Feedback Form Card -->
+        <div class="card feedback-card">
+          <div class="card-body p-4">
+            <h3 class="card-title mb-4">
+              <i class="bi bi-chat-left-text me-2 text-primary"></i>
+              Tell Us About Your Experience
+            </h3>
+
+            <!-- Template-Driven Form with ngModel for two-way binding -->
+            <form #feedbackForm="ngForm" (ngSubmit)="onSubmit(feedbackForm)">
+              
+              <!-- Name Field -->
+              <div class="mb-3">
+                <label for="name" class="form-label">
+                  Full Name <span class="text-danger">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="name"
+                  name="name"
+                  [(ngModel)]="feedback.name"
+                  #name="ngModel"
+                  required
+                  minlength="3"
+                  [class.is-invalid]="name.invalid && name.touched"
+                  placeholder="Enter your full name">
+                
+                <!-- Validation Messages - Using *ngIf directive -->
+                <div *ngIf="name.invalid && name.touched" class="invalid-feedback">
+                  <div *ngIf="name.errors?.['required']">Name is required.</div>
+                  <div *ngIf="name.errors?.['minlength']">Name must be at least 3 characters.</div>
+                </div>
+              </div>
+
+              <!-- Email Field -->
+              <div class="mb-3">
+                <label for="email" class="form-label">
+                  Email Address <span class="text-danger">*</span>
+                </label>
+                <input 
+                  type="email" 
+                  class="form-control" 
+                  id="email"
+                  name="email"
+                  [(ngModel)]="feedback.email"
+                  #email="ngModel"
+                  required
+                  email
+                  [class.is-invalid]="email.invalid && email.touched"
+                  placeholder="your.email@example.com">
+                
+                <!-- Validation Messages -->
+                <div *ngIf="email.invalid && email.touched" class="invalid-feedback">
+                  <div *ngIf="email.errors?.['required']">Email is required.</div>
+                  <div *ngIf="email.errors?.['email']">Please enter a valid email address.</div>
+                </div>
+              </div>
+
+              <!-- Phone Field -->
+              <div class="mb-3">
+                <label for="phone" class="form-label">
+                  Phone Number <span class="text-danger">*</span>
+                </label>
+                <input 
+                  type="tel" 
+                  class="form-control" 
+                  id="phone"
+                  name="phone"
+                  [(ngModel)]="feedback.phone"
+                  #phone="ngModel"
+                  required
+                  pattern="[0-9]{10}"
+                  [class.is-invalid]="phone.invalid && phone.touched"
+                  placeholder="1234567890">
+                
+                <!-- Validation Messages -->
+                <div *ngIf="phone.invalid && phone.touched" class="invalid-feedback">
+                  <div *ngIf="phone.errors?.['required']">Phone number is required.</div>
+                  <div *ngIf="phone.errors?.['pattern']">Please enter a valid 10-digit phone number.</div>
+                </div>
+              </div>
+
+              <!-- Rating Field -->
+              <div class="mb-3">
+                <label class="form-label">
+                  Rating <span class="text-danger">*</span>
+                </label>
+                <div class="rating-input">
+                  <!-- Using *ngFor directive to iterate through rating options -->
+                  <i 
+                    *ngFor="let star of ratingOptions"
+                    [class]="'bi ' + getStarClass(star)"
+                    [ngStyle]="{'color': star <= feedback.rating ? '#ffc107' : '#dee2e6'}"
+                    (click)="setRating(star)"
+                    role="button"
+                    tabindex="0">
+                  </i>
+                  <span class="ms-3">{{ feedback.rating }} / 5</span>
+                </div>
+                <input 
+                  type="hidden" 
+                  name="rating"
+                  [(ngModel)]="feedback.rating"
+                  required>
+              </div>
+
+              <!-- Message Field -->
+              <div class="mb-4">
+                <label for="message" class="form-label">
+                  Your Feedback <span class="text-danger">*</span>
+                </label>
+                <textarea 
+                  class="form-control" 
+                  id="message"
+                  name="message"
+                  [(ngModel)]="feedback.message"
+                  #message="ngModel"
+                  required
+                  minlength="10"
+                  rows="5"
+                  [class.is-invalid]="message.invalid && message.touched"
+                  placeholder="Tell us about your experience..."></textarea>
+                
+                <!-- Validation Messages -->
+                <div *ngIf="message.invalid && message.touched" class="invalid-feedback">
+                  <div *ngIf="message.errors?.['required']">Feedback message is required.</div>
+                  <div *ngIf="message.errors?.['minlength']">Message must be at least 10 characters.</div>
+                </div>
+                
+                <!-- Character Counter -->
+                <small class="text-muted">
+                  {{ feedback.message.length }} characters
+                </small>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="d-grid gap-2">
+                <button 
+                  type="submit" 
+                  class="btn btn-primary btn-lg"
+                  [disabled]="isSubmitting">
+                  <!-- Using *ngIf directive for conditional rendering -->
+                  <span *ngIf="!isSubmitting">
+                    <i class="bi bi-send me-2"></i>Submit Feedback
+                  </span>
+                  <span *ngIf="isSubmitting">
+                    <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                    Submitting...
+                  </span>
+                </button>
+                
+                <button 
+                  type="button" 
+                  class="btn btn-outline-secondary"
+                  (click)="resetForm(feedbackForm)"
+                  [disabled]="isSubmitting">
+                  <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Form
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Additional Info -->
+        <div class="mt-4 text-center">
+          <p class="text-muted">
+            <i class="bi bi-shield-check me-2"></i>
+            Your feedback is confidential and helps us improve our services.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
